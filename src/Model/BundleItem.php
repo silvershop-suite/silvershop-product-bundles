@@ -120,20 +120,23 @@ class BundleItem extends DataObject
     }
 
     /**
-     * Display title for this line — the variation's title when set, otherwise the product's.
+     * Display title for this line: the product, with the variation behind it when this line is for one ("T-shirt
+     * (Size:M)"). A variation's own title is only its options.
      */
     public function getBuyableTitle(): string
     {
-        if ($this->VariationID) {
-            $variation = $this->Variation();
-            if ($variation && $variation->exists()) {
-                return (string) $variation->getTitle();
-            }
+        $buyable = $this->Buyable();
+        if (!$buyable instanceof Variation) {
+            return $buyable instanceof Product ? (string) $buyable->getTitle() : '';
         }
 
         $product = $this->Product();
+        $titles = array_filter([
+            $product && $product->exists() ? (string) $product->getTitle() : '',
+            (string) $buyable->getTitle(),
+        ]);
 
-        return ($product && $product->exists()) ? (string) $product->getTitle() : '';
+        return count($titles) === 2 ? sprintf('%s (%s)', ...array_values($titles)) : implode('', $titles);
     }
 
     public function getCMSFields(): FieldList

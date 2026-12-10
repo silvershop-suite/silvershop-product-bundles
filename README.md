@@ -76,8 +76,8 @@ Tick **Optional** on a bundle item to make it an opt-in extra rather than a fixe
   restored on cancellation — exactly like the required items.
 - Different extra selections are **separate cart lines**; an out-of-stock extra never blocks the bundle.
 
-Selections are stored on a `BundleOrderItem` (the bundle's `order_item`), which also exposes
-`$FulfilmentItems` (required + chosen items) for cart templates.
+Selections are stored on a `BundleOrderItem` (the bundle's `order_item`). It says what is in the line, see
+[What is in an order line](#what-is-in-an-order-line).
 
 ### Mix-and-match choice groups
 
@@ -100,8 +100,9 @@ whole product. On the item, pick a **Variation** (the dropdown lists the product
 any); the variation must belong to the selected product.
 
 The variation then drives that line's **price, stock and purchasability** (via its own
-`sellingPrice()`/stock), and its title is shown on the product page and in the cart. This works for required,
-optional and choice items alike.
+`sellingPrice()`/stock). It is named with its product everywhere: "T-shirt (Size:L)", with the options written as
+`SilverShop\Model\Variation\Variation` does (`title_has_label`, `title_separator`). This works for required, optional
+and choice items alike.
 
 ### Stock linkage
 
@@ -125,14 +126,38 @@ output the contents + savings block:
 <% include SilverShop\ProductBundles\BundleContents %>
 ```
 
-**Cart / order line** — show a compact contents list under a bundle line, with the bundle in scope:
+**Cart / order line**: nothing to add when your template prints `$SubTitle`, as core's do. For a list instead of one line
+of text, in the loop over the items and in the place of `$SubTitle`:
 
 ```ss
-<% with $Product %><% include SilverShop\ProductBundles\BundleCartSummary %><% end_with %>
+<% include SilverShop\ProductBundles\BundleCartSummary %>
 ```
 
 Both includes output nothing for non-bundle products, so they are safe to drop into shared templates. They are
 self-styled; override either by copying it into your theme at the same path.
+
+### What is in an order line
+
+A bundle line has a `$SubTitle`, like the line of a variation, so its contents show wherever a line's subtitle is printed:
+core's cart, checkout, order page, order emails (also the plain text) and the order in the CMS, and modules that use it.
+
+> Cushion (Colour:Green) + 2 × Candle + Reading chair
+
+- What the customer chose comes first: that is what tells two lines of the same bundle apart. Then what is always in it,
+  because the shop has to pack that too. A quantity is only there when it is more than one.
+- With more than one bundle on the line it starts with "Per bundle:".
+- **When the order is placed the contents are recorded** with their names, quantities and SKUs. The order keeps showing
+  that, whatever the shop changes or deletes later.
+- Orders from before version 1.2 only have the IDs of the choices. They show "Chosen: …" with the choices that are still
+  there unchanged, and how many are no longer known. What else was in the bundle isn't shown: it may have been different.
+
+For your own templates and code:
+
+| On the order item | |
+| --- | --- |
+| `$SubTitle` | The contents in one line of plain text. An extension can change it: `updateSubTitle(&$subTitle)` |
+| `$LineContents` | The same as a list: `Title`, `Quantity` (in one bundle), `SKU`, `IsChosen` |
+| `$FulfilmentItems` | The `BundleItem`s as they are now, for the stock |
 
 ## Configuration
 

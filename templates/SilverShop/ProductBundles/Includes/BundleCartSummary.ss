@@ -1,11 +1,11 @@
-<%-- Compact list of a bundle line's contents (required items + the extras this customer chose), for a
-     cart/order row. Include it with the bundle ORDER ITEM in scope — in a cart item loop the current scope
-     already is the order item:  <% include SilverShop\ProductBundles\BundleCartSummary %>
-     Outputs nothing for non-bundle order items. --%>
-<% if $FulfilmentItems %>
+<%-- The contents of a bundle line as a list: what this customer chose, then what is always in it. For a cart/order row that
+     doesn't print $SubTitle, which has the same in one line of text; printing both shows it twice. Include it with the
+     bundle ORDER ITEM in scope, as in a loop over the items:  <% include SilverShop\ProductBundles\BundleCartSummary %>
+     A placed order shows what was recorded then. Outputs nothing for non-bundle order items. --%>
+<% if $LineContents %>
 <ul class="bundle-cart-summary" style="list-style:none;margin:.25rem 0 0;padding:0;color:#666">
-    <% loop $FulfilmentItems %>
-        <li>{$Quantity}&times; $BuyableTitle</li>
+    <% loop $LineContents %>
+        <li>{$Quantity}&times; $Title</li>
     <% end_loop %>
 </ul>
 <% end_if %>

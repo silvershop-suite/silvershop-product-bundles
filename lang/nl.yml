@@ -50,7 +50,10 @@ nl:
     VariationMismatch: 'De gekozen variant moet bij het geselecteerde product horen.'
     WholeProduct: '(het hele product)'
   SilverShop\ProductBundles\Model\BundleOrderItem:
+    Chosen: 'Gekozen: {contents}'
+    NoLongerKnown: 'Keuzes niet meer bekend: {count}'
     PLURALNAME: 'Artikelen'
+    PerBundle: 'Per pakket: {contents}'
     SINGULARNAME: 'Artikel'
     SelectedItemIDs: 'Geselecteerde items'
   SilverShop\ProductBundles\Page\BundleProduct:

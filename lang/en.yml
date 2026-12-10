@@ -50,7 +50,10 @@ en:
     VariationMismatch: 'The chosen variation must belong to the selected product.'
     WholeProduct: '(the whole product)'
   SilverShop\ProductBundles\Model\BundleOrderItem:
+    Chosen: 'Chosen: {contents}'
+    NoLongerKnown: 'Choices no longer known: {count}'
     PLURALNAME: 'Items'
+    PerBundle: 'Per bundle: {contents}'
     SINGULARNAME: 'Item'
     SelectedItemIDs: 'Selected items'
   SilverShop\ProductBundles\Page\BundleProduct:
